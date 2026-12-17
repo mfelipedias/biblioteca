@@ -7,30 +7,43 @@
     <link rel="stylesheet" href="./src/estilo.css" />
   </head>
   <body>
-    <main>
+    <header class="topo">
       <h1>Biblioteca</h1>
+      <p id="hoje" class="hoje"></p>
+    </header>
 
-      <form id="form-emprestimo">
-        <label for="campo-leitor">Leitor</label>
-        <select id="campo-leitor" name="leitor"></select>
+    <main>
+      <section class="cartao" aria-labelledby="titulo-novo">
+        <h2 id="titulo-novo">Novo empréstimo</h2>
 
-        <label for="campo-livro">Livro</label>
-        <select id="campo-livro" name="livro"></select>
+        <form id="form-emprestimo" class="formulario">
+          <div class="campo">
+            <label for="campo-leitor">Leitor</label>
+            <select id="campo-leitor" name="leitor"></select>
+          </div>
 
-        <button type="submit">Emprestar</button>
-      </form>
+          <div class="campo">
+            <label for="campo-livro">Livro</label>
+            <select id="campo-livro" name="livro"></select>
+          </div>
 
-      <p id="mensagem" role="status"></p>
+          <button type="submit" class="botao-principal">Emprestar</button>
+        </form>
 
-      <section aria-labelledby="titulo-acervo">
-        <h2 id="titulo-acervo">Acervo</h2>
-        <ul id="lista-acervo"></ul>
+        <p id="mensagem" class="mensagem" role="status"></p>
       </section>
 
-      <section aria-labelledby="titulo-emprestimos">
-        <h2 id="titulo-emprestimos">Empréstimos ativos</h2>
-        <ul id="lista-emprestimos"></ul>
-      </section>
+      <div class="colunas">
+        <section class="cartao" aria-labelledby="titulo-emprestimos">
+          <h2 id="titulo-emprestimos">Empréstimos ativos</h2>
+          <ul id="lista-emprestimos" class="lista"></ul>
+        </section>
+
+        <section class="cartao" aria-labelledby="titulo-acervo">
+          <h2 id="titulo-acervo">Acervo</h2>
+          <ul id="lista-acervo" class="lista"></ul>
+        </section>
+      </div>
     </main>
 
     <script type="module" src="./src/main.js"></script>

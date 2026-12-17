@@ -1,42 +1,246 @@
+/* ---------- Cores e medidas ---------- */
+:root {
+  --fundo: #f4f1ea;
+  --cartao: #ffffff;
+  --texto: #1f2328;
+  --texto-suave: #57606a;
+  --borda: #d8d2c4;
+  --principal: #1f5f4a;
+  --principal-escuro: #174a39;
+  --sucesso-fundo: #e6f4ea;
+  --sucesso-texto: #1e5631;
+  --erro-fundo: #fdecea;
+  --erro-texto: #8c1d18;
+  --raio: 10px;
+  --foco: 3px solid #e0a100;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: system-ui, sans-serif;
   margin: 0;
-  background: #f6f4ef;
-  color: #222;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--fundo);
+  color: var(--texto);
 }
 
-main {
-  max-width: 40rem;
-  margin: 2rem auto;
-  padding: 0 1rem;
+h1,
+h2,
+p {
+  margin: 0;
 }
 
-form {
+/* ---------- Topo ---------- */
+.topo {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  align-items: center;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--principal);
+  color: #fff;
+}
+
+.topo h1 {
+  font-size: 1.5rem;
+}
+
+.hoje {
+  opacity: 0.9;
+}
+
+/* ---------- Estrutura ---------- */
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.colunas {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .colunas {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+}
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.25rem 1.5rem;
+}
+
+.cartao h2 {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Formulário ---------- */
+.formulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 12rem;
+}
+
+label {
+  font-weight: 600;
 }
 
 select,
 button {
   font: inherit;
-  padding: 0.3rem 0.6rem;
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--texto-suave);
+  background: #fff;
+  color: var(--texto);
 }
 
 button {
+  padding: 0.5rem 1.25rem;
   cursor: pointer;
+  font-weight: 600;
 }
 
-#mensagem {
-  min-height: 1.5em;
-  font-weight: bold;
+.botao-principal {
+  border: 0;
+  background: var(--principal);
+  color: #fff;
 }
 
-ul {
-  padding-left: 1.2rem;
+.botao-principal:hover {
+  background: var(--principal-escuro);
 }
 
-li {
-  margin: 0.4rem 0;
+.botao-secundario {
+  border: 1px solid var(--principal);
+  background: #fff;
+  color: var(--principal);
+}
+
+.botao-secundario:hover {
+  background: var(--sucesso-fundo);
+}
+
+select:focus-visible,
+button:focus-visible {
+  outline: var(--foco);
+  outline-offset: 2px;
+}
+
+/* ---------- Mensagem ---------- */
+.mensagem {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border-left: 4px solid transparent;
+  font-weight: 600;
+}
+
+/* Vazia, não ocupa espaço, mas continua na página para o leitor de tela anunciar. */
+.mensagem:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* As mensagens das regras começam com letra minúscula. */
+.mensagem::first-letter {
+  text-transform: uppercase;
+}
+
+.mensagem[data-tipo='sucesso'] {
+  background: var(--sucesso-fundo);
+  color: var(--sucesso-texto);
+  border-left-color: var(--sucesso-texto);
+}
+
+.mensagem[data-tipo='erro'] {
+  background: var(--erro-fundo);
+  color: var(--erro-texto);
+  border-left-color: var(--erro-texto);
+}
+
+/* ---------- Listas ---------- */
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lista li + li {
+  border-top: 1px solid var(--borda);
+}
+
+.vazio {
+  padding: 0.75rem 0;
+  color: var(--texto-suave);
+}
+
+/* Empréstimos */
+.emprestimo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+}
+
+.emprestimo .titulo {
+  font-weight: 600;
+}
+
+.detalhes {
+  color: var(--texto-suave);
+}
+
+.atrasado {
+  border-left: 4px solid var(--erro-texto);
+  padding-left: 0.75rem;
+}
+
+.selo-atraso {
+  color: var(--erro-texto);
+  font-weight: 700;
+}
+
+/* Acervo */
+.livro {
+  padding: 0.6rem 0;
+}
+
+.livro .titulo {
+  font-weight: 600;
+}
+
+.livro .contagem {
+  color: var(--texto-suave);
+}
+
+.livro.esgotado .contagem {
+  color: var(--erro-texto);
 }

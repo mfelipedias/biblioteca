@@ -10,6 +10,7 @@ const form = document.querySelector('#form-emprestimo');
 const mensagem = document.querySelector('#mensagem');
 const listaAcervo = document.querySelector('#lista-acervo');
 const listaEmprestimos = document.querySelector('#lista-emprestimos');
+const textoHoje = document.querySelector('#hoje');
 
 let estado = carregar();
 
@@ -48,8 +49,10 @@ function formatarReais(valor) {
   return `R$ ${valor.toFixed(2).replace('.', ',')}`;
 }
 
-function avisar(texto) {
+// tipo: 'sucesso' ou 'erro' (muda só a cor da mensagem)
+function avisar(texto, tipo) {
   mensagem.textContent = texto;
+  mensagem.dataset.tipo = tipo;
 }
 
 // ---------- Desenhar a tela ----------
@@ -69,7 +72,17 @@ function desenharAcervo() {
     const livres = disponiveis(estado, livro.id);
     const palavra = livres > 1 ? 'disponíveis' : 'disponível';
     const item = document.createElement('li');
-    item.textContent = `${livro.titulo}: ${livres} de ${livro.quantidadeExemplares} ${palavra}`;
+    item.className = livres > 0 ? 'livro' : 'livro esgotado';
+
+    const titulo = document.createElement('span');
+    titulo.className = 'titulo';
+    titulo.textContent = livro.titulo;
+
+    const contagem = document.createElement('span');
+    contagem.className = 'contagem';
+    contagem.textContent = `: ${livres} de ${livro.quantidadeExemplares} ${palavra}`;
+
+    item.append(titulo, contagem);
     listaAcervo.append(item);
   }
 }
@@ -80,6 +93,7 @@ function desenharEmprestimos() {
 
   if (ativos.length === 0) {
     const item = document.createElement('li');
+    item.className = 'vazio';
     item.textContent = 'Nenhum empréstimo ativo.';
     listaEmprestimos.append(item);
     return;
@@ -92,18 +106,35 @@ function desenharEmprestimos() {
     const atrasado = calcularMulta(emprestimo.previsto, hoje()) > 0;
 
     const item = document.createElement('li');
-    const texto = document.createElement('span');
-    texto.textContent =
-      `${livro.titulo} – ${leitor.nome} – devolver até ${formatarData(emprestimo.previsto)}` +
-      (atrasado ? ' (atrasado)' : '');
+    item.className = atrasado ? 'emprestimo atrasado' : 'emprestimo';
+
+    const info = document.createElement('div');
+
+    const titulo = document.createElement('p');
+    titulo.className = 'titulo';
+    titulo.textContent = livro.titulo;
+
+    const detalhes = document.createElement('p');
+    detalhes.className = 'detalhes';
+    detalhes.textContent = `${leitor.nome} · devolver até ${formatarData(emprestimo.previsto)} `;
+
+    if (atrasado) {
+      const selo = document.createElement('span');
+      selo.className = 'selo-atraso';
+      selo.textContent = '(atrasado)';
+      detalhes.append(selo);
+    }
+
+    info.append(titulo, detalhes);
 
     const botao = document.createElement('button');
     botao.type = 'button';
+    botao.className = 'botao-secundario';
     botao.textContent = 'Devolver';
     botao.setAttribute('aria-label', `Devolver ${livro.titulo}`);
     botao.addEventListener('click', () => fazerDevolucao(emprestimo.id));
 
-    item.append(texto, ' ', botao);
+    item.append(info, botao);
     listaEmprestimos.append(item);
   }
 }
@@ -125,9 +156,9 @@ function fazerEmprestimo(evento) {
     });
     salvar();
     desenhar();
-    avisar('Empréstimo registrado.');
+    avisar('Empréstimo registrado.', 'sucesso');
   } catch (erro) {
-    avisar(erro.message);
+    avisar(erro.message, 'erro');
   }
 }
 
@@ -137,12 +168,13 @@ function fazerDevolucao(emprestimoId) {
     salvar();
     desenhar();
     const { multa } = estado.emprestimos.find((e) => e.id === emprestimoId);
-    avisar(multa > 0 ? `Devolvido com multa de ${formatarReais(multa)}.` : 'Devolvido sem multa.');
+    avisar(multa > 0 ? `Devolvido com multa de ${formatarReais(multa)}.` : 'Devolvido sem multa.', 'sucesso');
   } catch (erro) {
-    avisar(erro.message);
+    avisar(erro.message, 'erro');
   }
 }
 
 form.addEventListener('submit', fazerEmprestimo);
+textoHoje.textContent = `Hoje é ${formatarData(hoje())}`;
 preencherCampos();
 desenhar();
