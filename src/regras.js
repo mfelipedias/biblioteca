@@ -38,7 +38,7 @@ export function emprestar(estado, { livroId, leitorId, hoje }) {
   if (doLeitor.some((e) => hoje > e.previsto)) {
     throw new Error('leitor com livro atrasado');
   }
-  if (doLeitor.length >= LIMITE_LIVROS) {
+  if (doLeitor.length > LIMITE_LIVROS) {
     throw new Error(`limite de ${LIMITE_LIVROS} livros atingido`);
   }
   if (disponiveis(estado, livroId) <= 0) {
