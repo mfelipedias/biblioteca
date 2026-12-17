@@ -1,6 +1,7 @@
 // Tela: só mostra o estado e chama as regras de src/regras.js.
 import { emprestar, devolver, disponiveis, calcularMulta } from './regras.js';
 import { estadoInicial } from './dados.js';
+import { countBy } from 'lodash';
 
 const CHAVE = 'biblioteca-estado';
 
@@ -11,6 +12,7 @@ const mensagem = document.querySelector('#mensagem');
 const listaAcervo = document.querySelector('#lista-acervo');
 const listaEmprestimos = document.querySelector('#lista-emprestimos');
 const textoHoje = document.querySelector('#hoje');
+const listaMaisEmprestados = document.querySelector('#lista-mais-emprestados');
 
 let estado = carregar();
 
@@ -139,9 +141,37 @@ function desenharEmprestimos() {
   }
 }
 
+// Conta todos os empréstimos de cada livro, inclusive os já devolvidos.
+function desenharMaisEmprestados() {
+  listaMaisEmprestados.replaceChildren();
+  const totais = countBy(estado.emprestimos, 'livroId'); // { '2': 3, '1': 1 }
+
+  const ranking = estado.livros
+    .map((livro) => ({ titulo: livro.titulo, total: totais[livro.id] ?? 0 }))
+    .filter((linha) => linha.total > 0)
+    .sort((a, b) => b.total - a.total);
+
+  if (ranking.length === 0) {
+    const item = document.createElement('li');
+    item.className = 'vazio';
+    item.textContent = 'Nenhum empréstimo ainda.';
+    listaMaisEmprestados.append(item);
+    return;
+  }
+
+  for (const { titulo, total } of ranking) {
+    const item = document.createElement('li');
+    item.className = 'livro';
+    const palavra = total === 1 ? 'empréstimo' : 'empréstimos';
+    item.textContent = `${titulo}: ${total} ${palavra}`;
+    listaMaisEmprestados.append(item);
+  }
+}
+
 function desenhar() {
   desenharAcervo();
   desenharEmprestimos();
+  desenharMaisEmprestados();
 }
 
 // ---------- Ações ----------
