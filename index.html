@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="./src/estilo.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Biblioteca</h1>
+
+      <form id="form-emprestimo">
+        <label for="campo-leitor">Leitor</label>
+        <select id="campo-leitor" name="leitor"></select>
+
+        <label for="campo-livro">Livro</label>
+        <select id="campo-livro" name="livro"></select>
+
+        <button type="submit">Emprestar</button>
+      </form>
+
+      <p id="mensagem" role="status"></p>
+
+      <section aria-labelledby="titulo-acervo">
+        <h2 id="titulo-acervo">Acervo</h2>
+        <ul id="lista-acervo"></ul>
+      </section>
+
+      <section aria-labelledby="titulo-emprestimos">
+        <h2 id="titulo-emprestimos">Empréstimos ativos</h2>
+        <ul id="lista-emprestimos"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
